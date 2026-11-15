@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}내 학사정보 · 학생 프로필 실습{% endblock %}
+{% block content %}
+  <h2>내 수강 과목과 성적</h2>
+  <p class="muted">{{ g.user.email }} 계정의 학사정보입니다.</p>
+  {% if records %}
+    <div class="table-scroll" role="region" aria-label="수강 과목과 성적" tabindex="0">
+      <table>
+        <caption>학기별 수강 내역</caption>
+        <thead>
+          <tr>
+            <th scope="col">학기</th><th scope="col">과목 코드</th>
+            <th scope="col">과목명</th><th scope="col">학점</th><th scope="col">성적</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in records %}
+            <tr>
+              <td>{{ record.semester }}</td><td>{{ record.code }}</td>
+              <td>{{ record.title }}</td><td>{{ record.credits }}</td>
+              <td>{{ '미입력' if record.grade is none else record.grade }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>등록된 수강 내역이 없습니다.</p>
+  {% endif %}
+  <p><a href="{{ url_for('profile') }}">내 프로필로 돌아가기</a></p>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">로그아웃</button>
+  </form>
+{% endblock %}

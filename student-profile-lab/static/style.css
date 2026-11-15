@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #172033;
+  background: #f1f5f9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(100%, 480px);
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #dbe3ef;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 8%);
+}
+
+header { margin-bottom: 30px; }
+.eyebrow { margin: 0 0 8px; color: #526581; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+h1 { margin: 0; font-size: 25px; }
+h2 { margin: 0 0 8px; font-size: 21px; }
+.muted, .hint { color: #5b677a; font-size: 14px; line-height: 1.6; }
+.hint { margin: 18px 0 0; }
+
+form { display: grid; gap: 10px; }
+label { margin-top: 8px; font-size: 14px; font-weight: 650; }
+input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #bdc9d9;
+  border-radius: 8px;
+  font: inherit;
+}
+input:focus { outline: 3px solid #bfdbfe; border-color: #2563eb; }
+select { padding: 8px; border: 1px solid #bdc9d9; border-radius: 8px; font: inherit; }
+select:focus { outline: 3px solid #bfdbfe; border-color: #2563eb; }
+button {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #1e40af; }
+button.secondary { margin: 0; background: #e8eef7; color: #172033; }
+button.secondary:hover { background: #d8e2ef; }
+
+.error { padding: 10px 12px; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 14px; }
+.profile-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.profile-heading form { display: block; }
+dl { margin: 24px 0 0; border-top: 1px solid #e2e8f0; }
+dl div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
+dt { color: #5b677a; font-size: 14px; }
+dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+footer { margin-top: 28px; color: #6b7280; font-size: 12px; line-height: 1.5; }
+
+.table-scroll { overflow-x: auto; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { text-align: left; padding-bottom: 10px; color: #5b677a; }
+th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th { white-space: nowrap; background: #f1f5f9; }

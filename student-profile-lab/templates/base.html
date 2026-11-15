@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}학생 프로필 실습{% endblock %}</title>
+  {% if g.user %}
+    <script src="{{ url_for('static', filename='history-privacy.js') }}"></script>
+  {% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <p class="eyebrow">LOCAL PRACTICE APP</p>
+      <h1>학생 프로필 실습</h1>
+    </header>
+    {% block content %}{% endblock %}
+    <footer>가상 계정과 가짜 개인정보만 사용하는 로컬 연습 환경입니다.</footer>
+  </main>
+</body>
+</html>
