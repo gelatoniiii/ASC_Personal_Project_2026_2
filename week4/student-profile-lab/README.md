@@ -4,8 +4,6 @@
 
 ## 처음 실행할 때
 
-이 폴더에서 가상환경을 만들고 의존성을 설치한다. 기존 원본 앱의 DB·가상환경을 복사하지 않는다. Python 3.10 이상을 사용한다.
-
 Windows PowerShell:
 
 ```powershell
@@ -24,14 +22,14 @@ python3 -m venv .venv
 .venv/bin/python app.py
 ```
 
-`seed-demo`에서 로컬 실습용 비밀번호를 두 번 숨김 입력한다. 새로 만드는 학생·관리자 계정에 적용하며, 이미 있는 계정의 비밀번호는 바꾸지 않는다. 웹 요청만으로는 데모 계정이 생성되지 않는다. `http://127.0.0.1:5000`에 접속하고 종료할 때 실행 터미널에서 `Ctrl+C`를 누른다.
+`http://127.0.0.1:5000`에 접속하고 종료할 때 실행 터미널에서 `Ctrl+C`를 누른다.
 
 | 역할 | 가상 이메일 |
 | --- | --- |
 | 학생 | `student01@example.test` ~ `student04@example.test` |
 | 관리자 | `admin01@example.test` |
 
-DB는 이 폴더의 `instance/students.sqlite3`에 생성한다. `users`, `profiles`, `courses`, `enrollments` 네 테이블을 사용한다. 실제 DB와 백업, 비밀번호, 세션 키는 제출하지 않는다.
+DB는 이 폴더의 `instance/students.sqlite3`에 생성한다. `users`, `profiles`, `courses`, `enrollments` 네 테이블을 사용한다.
 
 ## 테스트
 
