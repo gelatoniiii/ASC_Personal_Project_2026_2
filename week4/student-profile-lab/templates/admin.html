@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}관리자 · 학생 프로필 실습{% endblock %}
+{% block content %}
+  <h2>관리자 홈</h2>
+  <p>{{ g.user.email }} 계정으로 로그인했습니다.</p>
+  <p><a href="{{ url_for('admin_students') }}">전체 학생 목록</a></p>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">로그아웃</button>
+  </form>
+{% endblock %}

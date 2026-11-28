@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}학생 상세 · 학생 프로필 실습{% endblock %}
+{% block content %}
+  <h2>학생 프로필과 학사정보</h2>
+  {% for message in get_flashed_messages() %}
+    <p role="status">{{ message }}</p>
+  {% endfor %}
+  <dl>
+    <div><dt>이메일</dt><dd>{{ student.email }}</dd></div>
+    {% if student.profile_user_id is not none %}
+      <div><dt>이름</dt><dd>{{ student.display_name }}</dd></div>
+      <div><dt>학과</dt><dd>{{ student.department }}</dd></div>
+      <div><dt>연락처</dt><dd>{{ student.phone }}</dd></div>
+    {% endif %}
+  </dl>
+  {% if student.profile_user_id is none %}
+    <p>등록된 프로필이 없습니다.</p>
+  {% endif %}
+  {% if records %}
+    <div class="table-scroll" role="region" aria-label="학생 수강 과목과 성적" tabindex="0">
+      <table>
+        <caption>학기별 수강 내역</caption>
+        <thead>
+          <tr>
+            <th scope="col">학기</th><th scope="col">과목 코드</th>
+            <th scope="col">과목명</th><th scope="col">학점</th><th scope="col">성적</th><th scope="col">성적 수정</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in records %}
+            <tr>
+              <td>{{ record.semester }}</td><td>{{ record.code }}</td>
+              <td>{{ record.title }}</td><td>{{ record.credits }}</td>
+              <td>{{ '미입력' if record.grade is none else record.grade }}</td>
+              <td>
+                <form method="post" action="{{ url_for('admin_update_grade', student_id=student.id, enrollment_id=record.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <label for="grade-{{ record.id }}">{{ record.semester }} {{ record.code }} 성적</label>
+                  <select id="grade-{{ record.id }}" name="grade">
+                    {% if record.grade is not none and record.grade not in allowed_grades %}
+                      <option value="{{ record.grade }}" selected disabled>현재 값: {{ record.grade }} (다시 선택)</option>
+                    {% endif %}
+                    <option value=""{% if record.grade is none %} selected{% endif %}>미입력</option>
+                    {% for grade in allowed_grades %}
+                      <option value="{{ grade }}"{% if record.grade == grade %} selected{% endif %}>{{ grade }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit">저장</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>등록된 수강 내역이 없습니다.</p>
+  {% endif %}
+  <p><a href="{{ url_for('admin_students') }}">전체 학생 목록으로 돌아가기</a></p>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">로그아웃</button>
+  </form>
+{% endblock %}
